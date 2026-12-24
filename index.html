@@ -455,9 +455,19 @@
   .help-steps li::marker{color:var(--amber);font-weight:800;}
   .help-t{font-size:13.5px;font-weight:700;color:var(--cream);}
   .help-d{font-size:12px;color:var(--cream-dim);line-height:1.6;margin-top:2px;}
-  .help-btn{margin-left:auto;width:34px;height:34px;flex:none;border:none;background:none;color:var(--cream-dim);padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
-  .help-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-  .help-btn:hover, .help-btn.active{color:var(--amber);}
+  /* タイトル右のメニュー（設定・ヘルプ） */
+  .menu-btn{margin-left:auto;width:42px;height:42px;flex:none;border:none;background:var(--panel-raised);color:var(--cream);padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
+  .menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;}
+  .menu-btn:hover, .menu-btn.open{color:var(--amber);}
+  .app-menu{position:absolute;right:max(14px, env(safe-area-inset-right, 0px));top:calc(100% - 14px);z-index:45;min-width:180px;background:var(--panel);border:1px solid var(--seam);border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.28);padding:6px;display:flex;flex-direction:column;}
+  .app-menu[hidden]{display:none;}
+  .app-menu button{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;color:var(--cream);font:inherit;font-size:16px;font-weight:600;text-align:left;padding:13px 14px;border-radius:10px;cursor:pointer;}
+  .app-menu button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--cream-dim);}
+  .app-menu button:hover, .app-menu button:focus-visible{background:var(--panel-raised);}
+  .app-menu button.on{color:var(--amber);}
+  .app-menu button.on svg{color:var(--amber);}
+  .settings-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .settings-top h2{font-size:18px;margin:0;color:var(--cream);}
   /* 全画面のヘルプ：上に見出しと ✕（動かない）、中身だけスクロール。高さは dvh（ブラウザのバーを除いた高さ） */
   body.help-open{overflow:hidden;}
   .help-sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;height:100vh;height:100dvh;}
@@ -784,7 +794,7 @@
 <div id="phone-card-host"></div>
 <div id="help-host"></div>
 <div class="header">
-  <h1><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(9 12 12.5)"><path d="M12 5.4C13.2 2.6 16 1.6 19 1.8" style="stroke:var(--cream-dim)" stroke-width="1.3"/><path d="M5.6 7.2L8.4 4H15.6L18.4 7.2V20.4a1.2 1.2 0 0 1-1.2 1.2H6.8a1.2 1.2 0 0 1-1.2-1.2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6.6" r="1.1" fill="currentColor"/><rect x="8" y="9.6" width="3.8" height="3.8" rx=".9" style="fill:var(--amber)"/><path d="M8.9 11.5l.9.9 1.3-1.5" style="stroke:var(--bg)" stroke-width="1.1"/><path d="M13.6 11.5H16" style="stroke:var(--amber)" stroke-width="2"/><rect x="8.3" y="15.3" width="3.2" height="3.2" rx=".8" stroke="currentColor" stroke-width="1.3"/><path d="M13.6 16.9H15.6" stroke="currentColor" stroke-width="2"/></g></svg>プレイヤーズ持ち物リスト<button type="button" class="help-btn" id="help-btn" aria-label="ヘルプ" title="ヘルプ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></h1>
+  <h1><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(9 12 12.5)"><path d="M12 5.4C13.2 2.6 16 1.6 19 1.8" style="stroke:var(--cream-dim)" stroke-width="1.3"/><path d="M5.6 7.2L8.4 4H15.6L18.4 7.2V20.4a1.2 1.2 0 0 1-1.2 1.2H6.8a1.2 1.2 0 0 1-1.2-1.2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6.6" r="1.1" fill="currentColor"/><rect x="8" y="9.6" width="3.8" height="3.8" rx=".9" style="fill:var(--amber)"/><path d="M8.9 11.5l.9.9 1.3-1.5" style="stroke:var(--bg)" stroke-width="1.1"/><path d="M13.6 11.5H16" style="stroke:var(--amber)" stroke-width="2"/><rect x="8.3" y="15.3" width="3.2" height="3.2" rx=".8" stroke="currentColor" stroke-width="1.3"/><path d="M13.6 16.9H15.6" stroke="currentColor" stroke-width="2"/></g></svg>プレイヤーズ持ち物リスト<button type="button" class="menu-btn" id="menu-btn" aria-label="メニュー" aria-haspopup="true" aria-expanded="false" title="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5h10M7 14.5h6.5"/></svg></button><div class="app-menu" id="app-menu" role="menu" hidden><button type="button" role="menuitem" data-menu="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>設定</button><button type="button" role="menuitem" data-menu="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>ヘルプ</button></div></h1>
   <p>パートや予定に合わせて持ち物チェック</p>
 </div>
 
@@ -793,7 +803,6 @@
   <button data-mode="studio">スタジオ</button>
   <button data-mode="live">イベント</button>
   <button data-mode="recording">レコ</button>
-  <button data-mode="items"><svg class="tab-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg><span>設定</span></button>
 </div>
 
 <div class="container" id="app"></div>
@@ -802,14 +811,18 @@
 (function(){
   var STORAGE_KEY = 'gp-list-v1';
   var THEME_KEY = 'gp-theme-v1';
-  var APP_VERSION = '1.54.1';
+  var APP_VERSION = '1.55.0';
   var FEEDBACK_URL = 'https://tally.so/r/9qL0A4';
   var FEEDBACK_APP_NAME = 'プレイヤーズ持ち物リスト';  // フォームの「どのアプリか」を自動で選ぶ（?app=）  // ご意見・不具合報告フォーム（Tally。プレイヤーズセットリストと共通で、フォーム内でアプリを選んでもらう）        // セマンティックバージョン（メジャー.マイナー.パッチ）。更新のたびに上げる
   var APP_RELEASE_DATE = '2026-12-24';
   // アップデート時に一度だけ出すお知らせ。版を上げるたびに必ず1行以上追加する（書き忘れても「細かな修正」と表示）
   // 各バージョンの公開日（アプリ内の「更新履歴」画面に表示。バージョンを上げたら1行足す）
-  var RELEASE_DATES = {"1.54.1": "2026-12-24", "1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
+  var RELEASE_DATES = {"1.55.0": "2026-12-24", "1.54.1": "2026-12-24", "1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
   var RELEASE_NOTES = {
+    '1.55.0': [
+      '設定とヘルプを、タイトル右のメニューボタンにまとめました。設定タブはなくなり、タブはスタジオ・イベント・レコの3つになりました',
+      '設定の画面には「← ○○に戻る」を付けました'
+    ],
     '1.54.1': [
       'ヘルプを全画面で開くようにしました。右上の ✕（または一番下の「閉じる」）で閉じると、元の画面のその場所に戻ります'
     ],
@@ -2009,14 +2022,12 @@
         try{ localStorage.setItem(HELP_OPEN_KEY, JSON.stringify(l)); }catch(e){}
       });
     });
-    var hb = document.getElementById('help-btn'); if(hb) hb.classList.add('active');
   }
   function closeHelp(){
     view.help = false;
     var host = document.getElementById('help-host');
     if(host) host.innerHTML = '';
     document.body.classList.remove('help-open');
-    var hb = document.getElementById('help-btn'); if(hb) hb.classList.remove('active');
     window.scrollTo(0, helpScrollY);
   }
   function renderHelpView(){
@@ -4174,6 +4185,9 @@
   function renderItemsView(){
     if(view.changelog) return renderChangelogView();
     var html = '';
+    // 設定タブはなくし、タイトル右のメニューから開く。見出しと「← もどる」を付ける
+    var back = (view.settingsFrom && MODES.indexOf(view.settingsFrom)!==-1) ? view.settingsFrom : tabOrder[0];
+    html += '<div class="settings-top"><button class="backbtn" id="settings-back">← '+esc(modeLabel(back))+'に戻る</button><h2>設定</h2></div>';
     html += '<div class="set-group">表示</div>';
     html += '<div class="panel">';
     html += '<div class="panel-label">表示設定</div>';
@@ -4462,11 +4476,6 @@
     }
     html += '</div>';
     }
-    html += '<div class="panel">';
-    html += '<div class="panel-label">ヘルプ</div>';
-    html += '<p class="hint" style="margin-top:0;line-height:1.7;">アプリの使い方や困ったときの答え、作者へのフィードバックは「ヘルプ」にまとめています。画面右上の <b>❔</b> からも開けます。</p>';
-    html += '<button class="btn block" id="help-open-settings">ヘルプを開く</button>';
-    html += '</div>';
     // アプリの更新（その他のパネルの1つ）
     var uc = view.updateCheck || {};
     html += '<div class="panel">';
@@ -5827,8 +5836,12 @@
     if(clBack) clBack.onclick = function(){ view.changelog = false; render(); window.scrollTo(0,0); };
     var clMore = document.getElementById('changelog-more');
     if(clMore) clMore.onclick = function(){ view.changelogShow = (view.changelogShow||15) + 20; render(); };
-    var helpOpenSet = document.getElementById('help-open-settings');
-    if(helpOpenSet) helpOpenSet.onclick = openHelp;
+    var settingsBack = document.getElementById('settings-back');
+    if(settingsBack) settingsBack.onclick = function(){
+      var m = (view.settingsFrom && MODES.indexOf(view.settingsFrom)!==-1) ? view.settingsFrom : tabOrder[0];
+      view.mode = m; view.settingsFrom = null; view.changelog = false; view.roleReturn = null;
+      render(); window.scrollTo(0, 0);
+    };
     var defCheck = document.getElementById('defaults-check-btn');
     if(defCheck){ defCheck.onclick = function(){
       if(!pendingDefaultUpdates(true).length){ showToast('取り込める新しい初期値はありません'); return; }
@@ -5917,8 +5930,35 @@
   }
   window.addEventListener('scroll', updateStuck, {passive:true});
 
-  var helpBtnEl = document.getElementById('help-btn');
-  if(helpBtnEl) helpBtnEl.onclick = function(){ openHelp(); };
+  // タイトル右のメニュー（設定・ヘルプ）
+  var menuBtnEl = document.getElementById('menu-btn'), menuEl = document.getElementById('app-menu');
+  function setMenu(open){
+    if(!menuEl || !menuBtnEl) return;
+    menuEl.hidden = !open;
+    menuBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtnEl.classList.toggle('open', open);
+    if(open){
+      var st = menuEl.querySelector('[data-menu="settings"]');
+      if(st) st.classList.toggle('on', view.mode==='items');
+    }
+  }
+  function openSettings(){
+    if(view.mode!=='items') view.settingsFrom = view.mode;
+    view.mode = 'items';
+    view.changelog = false; view.roleReturn = null;
+    render(); window.scrollTo(0, 0);
+  }
+  if(menuBtnEl){ menuBtnEl.onclick = function(e){ e.stopPropagation(); setMenu(menuEl.hidden); }; }
+  if(menuEl){
+    menuEl.addEventListener('click', function(e){
+      var b = e.target.closest('[data-menu]'); if(!b) return;
+      setMenu(false);
+      if(b.dataset.menu==='settings') openSettings(); else openHelp();
+    });
+  }
+  document.addEventListener('click', function(e){
+    if(menuEl && !menuEl.hidden && !menuEl.contains(e.target) && e.target!==menuBtnEl) setMenu(false);
+  });
 
   // PC：Escで開いている確認・小窓・パネルを閉じる（なければ予定から一覧へ戻る）（アプリ定型13）
   document.addEventListener('keydown', function(e){
@@ -5926,6 +5966,7 @@
     var a = document.activeElement;
     if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   // 入力中は各入力欄の動き（取り消しなど）に任せる
     var v = view, changed = true;
+    if(menuEl && !menuEl.hidden){ setMenu(false); e.preventDefault(); return; }
     if(v.help){ closeHelp(); e.preventDefault(); return; }
     if(v.installGuide) v.installGuide = null;
     else if(v.changelog && v.mode==='items') v.changelog = false;
