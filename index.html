@@ -458,8 +458,15 @@
   .help-btn{margin-left:auto;width:34px;height:34px;flex:none;border:none;background:none;color:var(--cream-dim);padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
   .help-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .help-btn:hover, .help-btn.active{color:var(--amber);}
-  .help-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
-  .help-top h2{font-size:18px;margin:0;color:var(--cream);}
+  /* 全画面のヘルプ：上に見出しと ✕（動かない）、中身だけスクロール。高さは dvh（ブラウザのバーを除いた高さ） */
+  body.help-open{overflow:hidden;}
+  .help-sheet{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;height:100vh;height:100dvh;}
+  .help-sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));border-bottom:1px solid var(--seam);}
+  .help-sheet-head h2{margin:0;font-size:21px;font-weight:700;color:var(--cream);}
+  .help-close{width:44px;height:44px;border-radius:50%;border:none;background:var(--panel-raised);color:var(--cream);font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .help-close:hover{filter:brightness(1.08);}
+  .help-sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));}
+  .help-sheet-body > *{max-width:720px;margin-left:auto;margin-right:auto;}
   .help-acc{background:var(--panel);border:1px solid var(--seam);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;}
   .help-acc summary{list-style:none;cursor:pointer;padding:14px 40px 14px 16px;position:relative;display:flex;flex-direction:column;gap:2px;}
   .help-acc summary::-webkit-details-marker{display:none;}
@@ -775,6 +782,7 @@
 <div id="top-notice"></div>
 <div id="install-host"></div>
 <div id="phone-card-host"></div>
+<div id="help-host"></div>
 <div class="header">
   <h1><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(9 12 12.5)"><path d="M12 5.4C13.2 2.6 16 1.6 19 1.8" style="stroke:var(--cream-dim)" stroke-width="1.3"/><path d="M5.6 7.2L8.4 4H15.6L18.4 7.2V20.4a1.2 1.2 0 0 1-1.2 1.2H6.8a1.2 1.2 0 0 1-1.2-1.2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6.6" r="1.1" fill="currentColor"/><rect x="8" y="9.6" width="3.8" height="3.8" rx=".9" style="fill:var(--amber)"/><path d="M8.9 11.5l.9.9 1.3-1.5" style="stroke:var(--bg)" stroke-width="1.1"/><path d="M13.6 11.5H16" style="stroke:var(--amber)" stroke-width="2"/><rect x="8.3" y="15.3" width="3.2" height="3.2" rx=".8" stroke="currentColor" stroke-width="1.3"/><path d="M13.6 16.9H15.6" stroke="currentColor" stroke-width="2"/></g></svg>プレイヤーズ持ち物リスト<button type="button" class="help-btn" id="help-btn" aria-label="ヘルプ" title="ヘルプ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></h1>
   <p>パートや予定に合わせて持ち物チェック</p>
@@ -794,14 +802,17 @@
 (function(){
   var STORAGE_KEY = 'gp-list-v1';
   var THEME_KEY = 'gp-theme-v1';
-  var APP_VERSION = '1.54.0';
+  var APP_VERSION = '1.54.1';
   var FEEDBACK_URL = 'https://tally.so/r/9qL0A4';
   var FEEDBACK_APP_NAME = 'プレイヤーズ持ち物リスト';  // フォームの「どのアプリか」を自動で選ぶ（?app=）  // ご意見・不具合報告フォーム（Tally。プレイヤーズセットリストと共通で、フォーム内でアプリを選んでもらう）        // セマンティックバージョン（メジャー.マイナー.パッチ）。更新のたびに上げる
   var APP_RELEASE_DATE = '2026-12-24';
   // アップデート時に一度だけ出すお知らせ。版を上げるたびに必ず1行以上追加する（書き忘れても「細かな修正」と表示）
   // 各バージョンの公開日（アプリ内の「更新履歴」画面に表示。バージョンを上げたら1行足す）
-  var RELEASE_DATES = {"1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
+  var RELEASE_DATES = {"1.54.1": "2026-12-24", "1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
   var RELEASE_NOTES = {
+    '1.54.1': [
+      'ヘルプを全画面で開くようにしました。右上の ✕（または一番下の「閉じる」）で閉じると、元の画面のその場所に戻ります'
+    ],
     '1.54.0': [
       'タイトルの右に ❔ を付けました。押すとヘルプ画面が開き、「何をするアプリ？」「こんな時は？」「よくある質問」「作者へのフィードバック」をまとめて見られます',
       '作者への感想・初期値のリクエストは、ヘルプの「作者へのフィードバック」から送れます（設定の「ヘルプ」からも開けます）'
@@ -1976,18 +1987,37 @@
     try{ var a = JSON.parse(localStorage.getItem(HELP_OPEN_KEY) || 'null'); if(Array.isArray(a)) return a.filter(function(x){ return typeof x==='string'; }).slice(0, 10); }catch(e){}
     return ['about'];
   }
+  // 全画面のヘルプ（上に「ヘルプ」と ✕。下の画面はそのまま残り、閉じると元の場所に戻る）
+  var helpScrollY = 0;
   function openHelp(){
     if(view.help){ closeHelp(); return; }
-    view.helpFrom = view.mode;
+    var host = document.getElementById('help-host');
+    if(!host) return;
     view.help = true;
-    view.changelog = false; view.roleReturn = null; view.infoOpen = false; view.editMode = false;
-    render(); window.scrollTo(0, 0);
+    helpScrollY = window.pageYOffset || 0;
+    host.innerHTML = '<div class="help-sheet" role="dialog" aria-modal="true" aria-label="ヘルプ">'
+      + '<div class="help-sheet-head"><h2>ヘルプ</h2><button type="button" class="help-close" id="help-close" aria-label="閉じる">×</button></div>'
+      + '<div class="help-sheet-body" id="help-sheet-body">'+renderHelpView()+'<button type="button" class="btn ghost block" id="help-close2" style="margin:6px 0 4px;">閉じる</button></div></div>';
+    document.body.classList.add('help-open');
+    var b1 = document.getElementById('help-close'), b2 = document.getElementById('help-close2');
+    if(b1){ b1.onclick = closeHelp; try{ b1.focus({preventScroll:true}); }catch(e){} }
+    if(b2) b2.onclick = closeHelp;
+    host.querySelectorAll('details[data-hacc]').forEach(function(d){
+      d.addEventListener('toggle', function(){
+        var l = helpOpenList().filter(function(x){ return x!==d.dataset.hacc; });
+        if(d.open) l.push(d.dataset.hacc);
+        try{ localStorage.setItem(HELP_OPEN_KEY, JSON.stringify(l)); }catch(e){}
+      });
+    });
+    var hb = document.getElementById('help-btn'); if(hb) hb.classList.add('active');
   }
   function closeHelp(){
     view.help = false;
-    if(view.helpFrom && MODES.concat(['items']).indexOf(view.helpFrom)!==-1) view.mode = view.helpFrom;
-    view.helpFrom = null;
-    render(); window.scrollTo(0, 0);
+    var host = document.getElementById('help-host');
+    if(host) host.innerHTML = '';
+    document.body.classList.remove('help-open');
+    var hb = document.getElementById('help-btn'); if(hb) hb.classList.remove('active');
+    window.scrollTo(0, helpScrollY);
   }
   function renderHelpView(){
     function li(a){ return '<li><div class="help-t">'+esc(a[0])+'</div><div class="help-d">'+esc(a[1])+'</div></li>'; }
@@ -1995,7 +2025,7 @@
     function acc(id, title, sub, inner){
       return '<details class="help-acc" data-hacc="'+id+'"'+(open.indexOf(id)!==-1?' open':'')+'><summary><span class="help-acc-t">'+title+'</span><span class="help-acc-s">'+sub+'</span></summary><div class="help-acc-body">'+inner+'</div></details>';
     }
-    var h = '<div class="help-top"><button class="backbtn" id="help-back">← もどる</button><h2>ヘルプ</h2></div>';
+    var h = '';
     h += acc('about', '何をするアプリ？', '特徴・主な使い方',
       '<div class="help-h" style="margin-top:4px;">特徴</div><ul class="help-list">'+HELP_FEATURES.map(li).join('')+'</ul>'+
       '<div class="help-h">主な使い方</div><ol class="help-steps">'+HELP_STEPS.map(li).join('')+'</ol>'+
@@ -3335,23 +3365,8 @@
     // 予定の名前・日時を編集している間は、カードの上部固定をやめる（iPhoneで入力欄のカーソルが出なくなるのを防ぐ）
     document.body.classList.toggle('info-editing', !!view.infoOpen);
     document.body.classList.toggle('is-list', view.mode!=='items' && !view.selectedByMode[view.mode]);
-    document.body.classList.toggle('is-settings', view.mode==='items' || !!view.help);
-    var helpBtn = document.getElementById('help-btn');
-    if(helpBtn) helpBtn.classList.toggle('active', !!view.help);
-    if(view.help){
-      document.body.classList.remove('is-detail', 'is-list', 'info-editing');
-      document.querySelectorAll('.nav button').forEach(function(b){ b.classList.remove('active'); });
-      app.innerHTML = renderHelpView();
-      var hb = document.getElementById('help-back');
-      if(hb) hb.onclick = closeHelp;
-      app.querySelectorAll('details[data-hacc]').forEach(function(d){
-        d.addEventListener('toggle', function(){
-          var l = helpOpenList().filter(function(x){ return x!==d.dataset.hacc; });
-          if(d.open) l.push(d.dataset.hacc);
-          try{ localStorage.setItem(HELP_OPEN_KEY, JSON.stringify(l)); }catch(e){}
-        });
-      });
-    } else if(view.mode==='items'){
+    document.body.classList.toggle('is-settings', view.mode==='items');
+    if(view.mode==='items'){
       app.innerHTML = renderItemsView();
       applySettingsAccordion(app);
       if(wideSettings()) applySettingsSideMenu(app); else groupSettingsCards(app);
@@ -4518,7 +4533,6 @@
       b.onclick = function(){
         view.roleReturn = null;
         view.changelog = false;
-        view.help = false; view.helpFrom = null;
         view.mode = b.dataset.mode;
         view.infoOpen = false;
         view.editMode = false;
