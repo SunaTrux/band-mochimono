@@ -349,6 +349,10 @@
   .mg-add{display:flex;gap:8px;margin:8px 0 10px;}
   .mg-add input{flex:1;min-width:0;font-size:14px;padding:8px 10px;}
   .mg-add .btn{padding:6px 14px;font-size:13px;flex-shrink:0;}
+  .dt-clear-row{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 0;}
+  .dt-clear-row[hidden], .dt-clear[hidden]{display:none !important;}
+  .dt-clear{border:1px solid var(--seam);background:none;color:var(--cream-dim);font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;}
+  .dt-clear:hover{color:var(--red);border-color:var(--red);}
   .defaults-desc{margin:0 0 8px;line-height:1.6;}
   .chip .group-count{margin-left:6px;opacity:.7;font-size:.9em;}
   .set-import-list{max-height:260px;overflow:auto;border:1px solid var(--seam);border-radius:10px;padding:4px 10px;background:var(--bg);}
@@ -837,14 +841,18 @@
 (function(){
   var STORAGE_KEY = 'gp-list-v1';
   var THEME_KEY = 'gp-theme-v1';
-  var APP_VERSION = '1.57.0';
+  var APP_VERSION = '1.57.1';
   var FEEDBACK_URL = 'https://tally.so/r/9qL0A4';
   var FEEDBACK_APP_NAME = 'プレイヤーズ持ち物リスト';  // フォームの「どのアプリか」を自動で選ぶ（?app=）  // ご意見・不具合報告フォーム（Tally。プレイヤーズセットリストと共通で、フォーム内でアプリを選んでもらう）        // セマンティックバージョン（メジャー.マイナー.パッチ）。更新のたびに上げる
   var APP_RELEASE_DATE = '2026-12-26';
   // アップデート時に一度だけ出すお知らせ。版を上げるたびに必ず1行以上追加する（書き忘れても「細かな修正」と表示）
   // 各バージョンの公開日（アプリ内の「更新履歴」画面に表示。バージョンを上げたら1行足す）
-  var RELEASE_DATES = {"1.57.0": "2026-12-26", "1.56.5": "2026-12-26", "1.56.4": "2026-12-26", "1.56.3": "2026-12-26", "1.56.2": "2026-12-26", "1.56.1": "2026-12-26", "1.56.0": "2026-12-24", "1.55.2": "2026-12-24", "1.55.1": "2026-12-24", "1.55.0": "2026-12-24", "1.54.1": "2026-12-24", "1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
+  var RELEASE_DATES = {"1.57.1": "2026-12-26", "1.57.0": "2026-12-26", "1.56.5": "2026-12-26", "1.56.4": "2026-12-26", "1.56.3": "2026-12-26", "1.56.2": "2026-12-26", "1.56.1": "2026-12-26", "1.56.0": "2026-12-24", "1.55.2": "2026-12-24", "1.55.1": "2026-12-24", "1.55.0": "2026-12-24", "1.54.1": "2026-12-24", "1.54.0": "2026-12-24", "1.53.0": "2026-11-13", "1.52.1": "2026-11-08", "1.52.0": "2026-11-08", "1.51.2": "2026-11-08", "1.51.1": "2026-11-07", "1.51.0": "2026-11-07", "1.50.2": "2026-11-07", "1.50.1": "2026-11-07", "1.50.0": "2026-11-07", "1.49.2": "2026-11-07", "1.49.1": "2026-11-07", "1.49.0": "2026-11-07", "1.48.5": "2026-11-07", "1.48.4": "2026-11-07", "1.48.3": "2026-11-06", "1.48.2": "2026-11-06", "1.48.1": "2026-11-06", "1.48.0": "2026-11-06", "1.47.2": "2026-11-05", "1.47.1": "2026-11-05", "1.47.0": "2026-11-04", "1.46.0": "2026-11-04", "1.45.2": "2026-11-03", "1.45.1": "2026-11-03", "1.45.0": "2026-11-01", "1.44.1": "2026-10-31", "1.44.0": "2026-10-31", "1.43.3": "2026-10-31", "1.43.2": "2026-10-31", "1.43.1": "2026-10-31", "1.43.0": "2026-10-31", "1.42.1": "2026-10-31", "1.42.0": "2026-10-30", "1.41.0": "2026-10-30", "1.40.0": "2026-10-30", "1.39.0": "2026-10-29", "1.38.2": "2026-10-29", "1.38.1": "2026-10-29", "1.38.0": "2026-10-29", "1.37.1": "2026-10-29", "1.37.0": "2026-10-29", "1.36.2": "2026-10-29", "1.36.1": "2026-10-29", "1.36.0": "2026-10-29", "1.35.0": "2026-10-29", "1.34.6": "2026-10-29", "1.34.5": "2026-10-29", "1.34.4": "2026-10-29", "1.34.3": "2026-10-29", "1.34.2": "2026-10-29", "1.34.1": "2026-10-29", "1.34.0": "2026-10-29", "1.33.3": "2026-10-29", "1.33.2": "2026-10-29", "1.33.1": "2026-10-29", "1.33.0": "2026-10-28", "1.32.0": "2026-10-28", "1.31.2": "2026-10-28", "1.31.1": "2026-10-28", "1.31.0": "2026-10-28", "1.30.3": "2026-10-28", "1.30.2": "2026-10-27", "1.30.1": "2026-10-27", "1.30.0": "2026-10-27", "1.29.1": "2026-10-27", "1.29.0": "2026-10-27", "1.28.0": "2026-10-27", "1.27.2": "2026-10-27", "1.27.1": "2026-10-27", "1.27.0": "2026-10-25", "1.26.2": "2026-10-25", "1.26.1": "2026-10-25", "1.26.0": "2026-10-25", "1.25.0": "2026-10-25", "1.24.0": "2026-10-23", "1.23.1": "2026-10-23", "1.23.0": "2026-10-23", "1.22.0": "2026-10-23", "1.21.0": "2026-10-23", "1.20.1": "2026-10-23", "1.20.0": "2026-10-23", "1.19.2": "2026-10-23", "1.19.1": "2026-10-23", "1.19.0": "2026-10-23", "1.18.2": "2026-10-22", "1.18.1": "2026-10-21", "1.18.0": "2026-10-20", "1.17.2": "2026-10-19", "1.17.1": "2026-10-18", "1.17.0": "2026-10-18", "1.16.0": "2026-10-18", "1.15.1": "2026-10-18", "1.15.0": "2026-10-17", "1.14.0": "2026-10-17", "1.13.1": "2026-10-17", "1.13.0": "2026-10-17", "1.12.0": "2026-10-17", "1.11.2": "2026-10-17", "1.11.1": "2026-10-17", "1.11.0": "2026-10-17", "1.10.1": "2026-10-17", "1.10.0": "2026-10-17", "1.9.2": "2026-10-17", "1.9.1": "2026-10-17", "1.9.0": "2026-10-17", "1.8.2": "2026-10-17", "1.8.1": "2026-10-17", "1.8.0": "2026-10-17", "1.7.2": "2026-10-17", "1.7.1": "2026-10-17", "1.7.0": "2026-10-17", "1.6.0": "2026-10-17", "1.5.2": "2026-10-17", "1.5.1": "2026-10-16", "1.5.0": "2026-10-16", "1.4.0": "2026-10-16", "1.3.3": "2026-10-13", "1.3.2": "2026-10-13", "1.3.1": "2026-10-13", "1.3.0": "2026-10-12", "1.2.0": "2026-10-12", "1.1.0": "2026-10-12", "1.0.0": "2026-10-07"};
   var RELEASE_NOTES = {
+    '1.57.1': [
+      'iPhoneで、予定日・時間を変更しても反映されないことがあったのを直しました',
+      '予定日・時間の下に「予定日を消す」「時間を消す」を付けました。日付なしの予定に戻せます'
+    ],
     '1.57.0': [
       '「イベント」タブを「ライブ」タブに戻しました。登録欄の見出しは「ライブやイベントを登録。パートは？」です'
     ],
@@ -3731,6 +3739,7 @@
     html += '<span class="dt-sep">〜</span>';
     html += '<input type="time" id="entry-endtime" value="'+esc(view.newEntryEndTime)+'" style="flex:1;margin-bottom:0;">';
     html += '</div>';
+    html += '<div class="dt-clear-row" data-dt-scope="entry"><button type="button" class="dt-clear" data-dt-clear="date">予定日を消す</button><button type="button" class="dt-clear" data-dt-clear="time">時間を消す</button></div>';
     html += '<label class="small" style="margin-top:8px;">アーティスト名(任意)</label>';
     html += '<input type="text" id="entry-artist" maxlength="'+LIMIT.name+'" placeholder="例：バンド名" value="'+esc(view.newEntryArtist)+'">';
     html += '<button class="btn block" id="add-entry-btn">+ この予定の持ち物をセットする</button>';
@@ -3848,6 +3857,7 @@
       html += '<span class="dt-sep">〜</span>';
       html += '<input type="time" id="detail-endtime-input" value="'+(entry.endTime?esc(entry.endTime):'')+'" style="flex:1;margin-bottom:0;">';
       html += '</div>';
+      html += '<div class="dt-clear-row" data-dt-scope="detail"><button type="button" class="dt-clear" data-dt-clear="date">予定日を消す</button><button type="button" class="dt-clear" data-dt-clear="time">時間を消す</button></div>';
       html += '<label class="small" style="margin-top:8px;">アーティスト名</label>';
       html += '<input type="text" id="detail-artist-input" maxlength="'+LIMIT.name+'" placeholder="例：バンド名" value="'+esc(entry.artist||'')+'" style="margin-bottom:0;">';
       // パート：タップで追加（そのパートの持ち物も追加）／外す（確認あり）
@@ -4595,6 +4605,7 @@
   }
 
   // ---------- events ----------
+  var refreshInfoCardGlobal = null;
   function bindEvents(){
     var tagInput = document.getElementById('tagline-input');
     if(tagInput){
@@ -4659,6 +4670,43 @@
       entryNameEl.oninput = function(){ view.newEntryName = entryNameEl.value; };
     }
 
+    // 「予定日を消す」「時間を消す」（iPhoneの日付・時刻欄は空に戻せないため）
+    function syncDtClear(){
+      document.querySelectorAll('.dt-clear-row').forEach(function(row){
+        var pre = row.dataset.dtScope==='entry' ? 'entry-' : 'detail-';
+        var d = document.getElementById(pre==='entry-' ? 'entry-date' : 'detail-date-input');
+        var t1 = document.getElementById(pre==='entry-' ? 'entry-time' : 'detail-time-input');
+        var t2 = document.getElementById(pre==='entry-' ? 'entry-endtime' : 'detail-endtime-input');
+        var bd = row.querySelector('[data-dt-clear="date"]'), bt = row.querySelector('[data-dt-clear="time"]');
+        if(bd) bd.hidden = !(d && d.value);
+        if(bt) bt.hidden = !((t1 && t1.value) || (t2 && t2.value));
+        row.hidden = (!bd || bd.hidden) && (!bt || bt.hidden);
+      });
+    }
+    document.querySelectorAll('.dt-clear').forEach(function(b){
+      b.onclick = function(){
+        var isEntry = b.closest('.dt-clear-row').dataset.dtScope==='entry';
+        var ids = b.dataset.dtClear==='date' ? [isEntry?'entry-date':'detail-date-input'] : (isEntry ? ['entry-time','entry-endtime'] : ['detail-time-input','detail-endtime-input']);
+        ids.forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+        if(isEntry){
+          if(b.dataset.dtClear==='date'){ view.newEntryDate = ''; var wd = document.getElementById('entry-date-weekday'); if(wd) wd.textContent = ''; }
+          else { view.newEntryTime = ''; view.newEntryEndTime = ''; }
+        } else {
+          var en = listForMode(view.mode).filter(function(e){ return e.id===view.selectedByMode[view.mode]; })[0];
+          if(en){
+            if(b.dataset.dtClear==='date') en.date = ''; else { en.time = ''; en.endTime = ''; }
+            en.updatedAt = Date.now();
+            saveState();
+            var dow = document.querySelector('#app .info-edit .dow-badge'); if(dow && b.dataset.dtClear==='date') dow.textContent = '';
+            if(typeof refreshInfoCardGlobal==='function') refreshInfoCardGlobal();
+          }
+        }
+        syncDtClear();
+        showToast(b.dataset.dtClear==='date' ? '予定日を消しました' : '時間を消しました');
+      };
+    });
+    syncDtClear();
+
     var entryDateEl = document.getElementById('entry-date');
     var entryDateWeekdayEl = document.getElementById('entry-date-weekday');
     if(entryDateEl && entryDateWeekdayEl){
@@ -4666,20 +4714,18 @@
       entryDateEl.oninput = function(){
         view.newEntryDate = entryDateEl.value;
         entryDateWeekdayEl.textContent = dowShort(entryDateEl.value);
+        syncDtClear();
       };
-      entryDateEl.onchange = function(){
-        view.newEntryDate = entryDateEl.value;
-        entryDateWeekdayEl.textContent = dowShort(entryDateEl.value);
-      };
+      entryDateEl.onchange = entryDateEl.oninput;
     }
 
     var entryTimeEl = document.getElementById('entry-time');
     if(entryTimeEl){
-      entryTimeEl.oninput = function(){ view.newEntryTime = entryTimeEl.value; };
+      entryTimeEl.oninput = entryTimeEl.onchange = function(){ view.newEntryTime = entryTimeEl.value; syncDtClear(); };
     }
     var entryEndTimeEl = document.getElementById('entry-endtime');
     if(entryEndTimeEl){
-      entryEndTimeEl.oninput = function(){ view.newEntryEndTime = entryEndTimeEl.value; };
+      entryEndTimeEl.oninput = entryEndTimeEl.onchange = function(){ view.newEntryEndTime = entryEndTimeEl.value; syncDtClear(); };
     }
     var entryArtistEl = document.getElementById('entry-artist');
     if(entryArtistEl){ entryArtistEl.oninput = function(){ view.newEntryArtist = entryArtistEl.value; }; }
@@ -5310,6 +5356,7 @@
     // イベント詳細の日付・時間入力：入力中に画面全体を描き直さない（ピッカーが勝手に閉じる・ずれるのを防ぐ）
     // 値はその場で保存し、情報カードと曜日だけ差し替える。スマホでは日付を選んだらカレンダーを閉じる。
     var isTouch = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    refreshInfoCardGlobal = function(){ refreshInfoCard(); };
     function refreshInfoCard(){
       var tmp = document.createElement('div');
       tmp.innerHTML = renderDetailView(view.mode, view.selectedByMode[view.mode]);
@@ -5336,13 +5383,17 @@
       if(isTouch){
         // スマホ：カレンダー（時刻）を選んでいる間は閉じず、反映もしない。「完了」や外側のタップで閉じたときに確定する
         var dowEl = cfg[2] ? el.parentNode.querySelector('.dow-badge') : null;
-        el.oninput = el.onchange = function(){ if(dowEl) dowEl.textContent = dowShort(el.value); };
+        // iPhoneでは「完了」でも blur が来ないことがあるので、値が変わったとき（change）にも確定する。
+        // 確定しても画面全体は描き直さない（情報カードと曜日だけ差し替え）ので、ピッカーは閉じない
+        el.oninput = function(){ if(dowEl) dowEl.textContent = dowShort(el.value); syncDtClear(); };
+        el.onchange = function(){ if(dowEl) dowEl.textContent = dowShort(el.value); apply(); syncDtClear(); };
         el.onblur = apply;
       } else {
-        el.oninput = apply;
-        el.onchange = apply;
+        el.oninput = function(){ apply(); syncDtClear(); };
+        el.onchange = function(){ apply(); syncDtClear(); };
       }
     });
+    syncDtClear();
 
     function currentEntry(){
       return listForMode(view.mode).filter(function(e){return e.id===view.selectedByMode[view.mode];})[0];
